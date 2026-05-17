@@ -1,0 +1,109 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+h1, h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+.menu-layout {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+.setup-form {
+    flex: 1;
+}
+.stats-panel {
+    width: 350px;
+}
+.form-group {
+    margin-bottom: 18px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 6px;
+    font-weight: 600;
+}
+.form-group select, .form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+}
+.btn:hover { background: #2980b9; }
+.btn-undo { background: #e67e22; }
+.btn-undo:hover { background: #d35400; }
+.btn-exit { background: #95a5a6; }
+.btn-exit:hover { background: #7f8c8d; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+table th, table td {
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+table th { background: #f8f9fa; }
+.board {
+    display: grid;
+    gap: 4px;
+    margin: 30px auto;
+    background: #bdc3c7;
+    padding: 4px;
+    border-radius: 6px;
+}
+.cell {
+    aspect-ratio: 1;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+}
+.cell.free:hover { background: #e8f4fd; }
+.cell.taken.X { color: #e74c3c; }
+.cell.taken.O { color: #2ecc71; }
+.game-header { text-align: center; }
+.winner-msg { color: #2ecc71; }
+.draw-msg { color: #f39c12; }
+.control-actions {
+    text-align: center;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.history-table { margin-top: 15px; font-size: 14px;}
