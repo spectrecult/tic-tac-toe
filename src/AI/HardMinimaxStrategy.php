@@ -51,30 +51,31 @@ class HardMinimaxStrategy implements AiStrategyInterface {
         }
     }
 
-    private function makeHeuristicMove(Board $board, string $botSymbol): int {
-        $available = $board->getAvailableMoves();
-        $human = $this->getOpponentSymbol($botSymbol);
+private function makeHeuristicMove(Board $board, string $botSymbol): int
+{
+    $available = $board->getAvailableMoves();
+    $human     = $this->getOpponentSymbol($botSymbol);
 
-        foreach ($available as $move) {
-            $board->setCell($move, $botSymbol);
-            if ($board->checkWin($botSymbol)) {
-                $board->clearCell($move);
-                return $move;
-            }
-            $board->clearCell($move);
-        }
+    $winning  = $this->findWinningMove($board, $available, $botSymbol);
+    if ($winning !== null) return $winning;
 
-        foreach ($available as $move) {
-            $board->setCell($move, $human);
-            if ($board->checkWin($human)) {
-                $board->clearCell($move);
-                return $move;
-            }
-            $board->clearCell($move);
-        }
+    $blocking = $this->findWinningMove($board, $available, $human);
+    if ($blocking !== null) return $blocking;
 
-        return $available[array_rand($available)];
+    return $available[array_rand($available)];
+}
+
+private function findWinningMove(Board $board, array $moves, string $symbol): ?int
+{
+    foreach ($moves as $move) {
+        $board->setCell($move, $symbol);
+        $wins = $board->checkWin($symbol);
+        $board->clearCell($move);
+
+        if ($wins) return $move;
     }
+    return null;
+}
 
     private function getOpponentSymbol(string $botSymbol): string {
         return $botSymbol === 'X' ? 'O' : 'X';
